@@ -1,0 +1,12 @@
+# Eclipse/STS workspace
+.metadata/
+
+# macOS
+.DS_Store
+._*
+
+# build outputs
+node_modules/
+bin/
+build/
+.gradle/
