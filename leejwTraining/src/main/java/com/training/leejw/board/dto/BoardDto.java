@@ -7,19 +7,20 @@ import java.time.LocalDateTime;
  *   화면(Vue)에 보낼 목록 데이터만 담는다. content(본문)는 목록에 필요 없어서 뺐다.
  *   JSON: {"id":1, "title":"...", "writer":"...", "createdAt":"2026-12-05T10:00:00"}
  */
-public class BoardListDto {
+public class BoardDto {
 
 	private Long id;                    // 글 번호
 	private String title;               // 제목
 	private String writer;              // 작성자
 	private LocalDateTime createdAt;    // 작성일
+	private String content;
 
 	// 기본 생성자 (JSON 라이브러리 등에서 쓸 수 있게 둔다)
-	public BoardListDto() {
+	public BoardDto() {
 	}
 
-	// 전체 값을 받는 생성자 → Service 에서 엔티티 값을 꺼내 new BoardListDto(...) 로 만든다
-	public BoardListDto(Long id, String title, String writer, LocalDateTime createdAt) {
+	// 전체 값을 받는 생성자
+	public BoardDto(Long id, String title, String writer, LocalDateTime createdAt) {
 		this.id = id;
 		this.title = title;
 		this.writer = writer;
@@ -43,6 +44,10 @@ public class BoardListDto {
 		return createdAt;
 	}
 
+	public String getContent () {
+		return content;
+	}
+
 	// setter: 값을 바꿀 일이 있을 때 사용
 	public void setId(Long id) {
 		this.id = id;
@@ -58,5 +63,9 @@ public class BoardListDto {
 
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
+	}
+
+	public void setContent(String content) {
+		this.content = content;
 	}
 }

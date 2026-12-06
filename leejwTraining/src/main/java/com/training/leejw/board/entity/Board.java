@@ -8,9 +8,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 //JPA 가 관리하는 곳 엔티티 라고 표시
 @Entity
@@ -18,11 +18,13 @@ import lombok.NoArgsConstructor;
 // 테이블 이름 설정
 @Table(name = "board")
 @Getter
+@Setter
 
-//[Lombok] 매개변수 없는 기본 생성자 생성.
-//JPA 가 DB 에서 읽은 값으로 객체를 만들 때 꼭 필요하다.
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-
+//[Lombok] 매개변수 없는 기본 생성자 생성.(protected)
+//변경 후
+//[Lombok] 매개변수 없는 기본 생성자 생성 (public)
+//JPA 가 DB 에서 읽을 때 사용 + Service 에서 new Board() 로 새 글을 만들 때 사용
+@NoArgsConstructor
 public class Board {
 
 	// PK
@@ -31,7 +33,7 @@ public class Board {
 	// 상용자 아이디
 	// PK 를 DB 가 만들도록 명령
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
+	private Long id;
 
 	// 타이틀 (제목)
 	// not null, varchar 200
