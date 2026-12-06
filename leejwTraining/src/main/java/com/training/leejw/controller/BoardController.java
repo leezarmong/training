@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.training.leejw.board.dto.BoardDto;
 import com.training.leejw.board.service.BoardService;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @RequestMapping("/api/board")
 @Controller
 public class BoardController {
@@ -27,6 +30,7 @@ public class BoardController {
 	 */
 	@GetMapping
 	public @ResponseBody List<BoardDto> boardList() {
+		log.info("게시글 목록 조회 요청.");
 
 		return boardService.getList();
 	}
@@ -45,8 +49,9 @@ public class BoardController {
 	 * [Spring] @ResponseBody : 반환값을 화면 이름이 아니라 응답 데이터로 보낸다 (Long → 숫자 4)
 	 */
 	@PostMapping("/save")
-	public @ResponseBody Long boardSave(@RequestBody BoardDto dto) {
+	public @ResponseBody Long boardSave(@RequestBody BoardDto boardDto) {
+		log.info("게시글 등록 - title={}, writer={}", boardDto.getTitle(), boardDto.getWriter());
 
-		return boardService.save(dto); // 저장된 새 글 번호를 그대로 응답
+		return boardService.save(boardDto); // 저장된 새 글 번호를 그대로 응답
 	}
 }
