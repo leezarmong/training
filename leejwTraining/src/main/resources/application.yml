@@ -1,20 +1,37 @@
 spring:
   application:
-    name: leejwTraining
+    name: leejwTraining   # 애플리케이션 이름 (로그·모니터링 등에서 이 앱을 구분하는 이름)
 
+  # DB 연결 설정
   datasource:
-    driver-class-name: org.mariadb.jdbc.Driver
-    url: jdbc:mariadb://localhost:3306/training
-    username: root
-    password: 1234
+    driver-class-name: org.mariadb.jdbc.Driver     # 사용할 JDBC 드라이버 (MariaDB)
+    url: jdbc:mariadb://localhost:3306/training    # 접속 주소: 내 PC(localhost)의 3306 포트, training 데이터베이스
+    username: root                                 # DB 접속 계정
+    password: 1234                                 # DB 접속 비밀번호 (GitHub 등에 올릴 땐 환경 변수로 빼기)
 
+  # JPA (엔티티 ↔ DB 테이블 매핑) 설정
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: false
+      ddl-auto: update    # 서버 시작 시 엔티티 기준으로 테이블 자동 생성/변경
+                          #   create      : 매번 테이블을 지우고 새로 만듦 (데이터 삭제됨)
+                          #   create-drop : create + 서버 종료 시 테이블 삭제
+                          #   update      : 바뀐 부분만 반영, 데이터 유지 (개발용)
+                          #   validate    : 엔티티와 테이블이 맞는지 확인만 함
+                          #   none        : 아무것도 안 함 (운영 서버 권장)
+    show-sql: false       # true 면 실행 SQL 을 System.out 으로 출력 (Logback 을 거치지 않음)
+                          # → 아래 logging.level.org.hibernate.SQL 로 대신 보므로 false 유지
     properties:
       hibernate:
-        format_sql: true
+        format_sql: true  # 로그에 찍히는 SQL 을 줄바꿈·들여쓰기해서 보기 좋게 출력
 
 server:
-  port: 8082
+  port: 8082              # 내장 톰캣 포트 → http://localhost:8082 로 접속
+
+# 로그 레벨 설정 (TRACE < DEBUG < INFO < WARN < ERROR, 설정한 레벨 이상만 기록)
+# 로그 형식·파일 저장은 src/main/resources/logback-spring.xml 에서 설정
+# 같은 패키지를 XML 과 여기 둘 다 적으면 여기(yml) 값이 우선
+logging:
+  level:
+    com.training.leejw: debug           # 내 코드: log.debug() 부터 모두 기록
+    org.hibernate.SQL: debug            # JPA 가 실행하는 SQL 출력
+    org.hibernate.orm.jdbc.bind: trace  # SQL 의 ? 자리에 바인딩된 실제 값 출력 (너무 많으면 info 로)
